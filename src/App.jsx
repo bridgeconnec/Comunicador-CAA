@@ -22,7 +22,6 @@ import {
   UserPlus,
   Download,
   Upload,
-  Copy,
   Eye,
   EyeOff,
   FileText,
@@ -32,46 +31,34 @@ import {
   RotateCcw,
 } from 'lucide-react';
 
-const STORAGE_KEY = 'caa_acercaar_demo_v1';
-const PIN_STORAGE_KEY = 'caa_acercaar_demo_pin_v1';
+const STORAGE_KEY = 'caa_demo_v1';
+const PIN_STORAGE_KEY = 'caa_demo_pin_v1';
 const SESSION_MS = 2 * 60 * 1000;
 
 const FITZGERALD_STYLES = {
   pronoun: {
     label: 'Personas / Pronombres',
     bg: 'bg-amber-100 hover:bg-amber-200 border-amber-300 text-amber-950',
-    badge: 'bg-amber-200 text-amber-900',
-    dot: 'bg-amber-400',
   },
   verb: {
     label: 'Acciones / Verbos',
     bg: 'bg-emerald-100 hover:bg-emerald-200 border-emerald-300 text-emerald-950',
-    badge: 'bg-emerald-200 text-emerald-900',
-    dot: 'bg-emerald-500',
   },
   descriptor: {
     label: 'Estados / Calificadores',
     bg: 'bg-sky-100 hover:bg-sky-200 border-sky-300 text-sky-950',
-    badge: 'bg-sky-200 text-sky-900',
-    dot: 'bg-sky-500',
   },
   noun: {
     label: 'Rutinas / Objetos / Lugares',
     bg: 'bg-orange-100 hover:bg-orange-200 border-orange-300 text-orange-950',
-    badge: 'bg-orange-200 text-orange-900',
-    dot: 'bg-orange-500',
   },
   social: {
     label: 'Social / Regulación',
     bg: 'bg-rose-100 hover:bg-rose-200 border-rose-300 text-rose-950',
-    badge: 'bg-rose-200 text-rose-900',
-    dot: 'bg-rose-500',
   },
   question: {
     label: 'Preguntas / Conceptos',
     bg: 'bg-violet-100 hover:bg-violet-200 border-violet-300 text-violet-950',
-    badge: 'bg-violet-200 text-violet-900',
-    dot: 'bg-violet-500',
   },
 };
 
@@ -124,7 +111,7 @@ const INITIAL_PERIPHERAL = {
     { id: 'c6', word: 'Patio', speakText: 'Ir al patio', category: 'noun', emoji: '🌿', unlocked: true },
   ],
   escuela: [
-    { id: 'e1', word: 'Recreo', speakText: 'Hora de recreo', category: 'noun', emoji: ' Bell', unlocked: true, displayEmoji: '🔔' },
+    { id: 'e1', word: 'Recreo', speakText: 'Hora de recreo', category: 'noun', emoji: '🔔', unlocked: true },
     { id: 'e2', word: 'Sala PIE', speakText: 'Ir a la sala PIE', category: 'noun', emoji: '🧩', unlocked: true },
     { id: 'e3', word: 'Audífonos', speakText: 'Necesito mis audífonos', category: 'noun', emoji: '🎧', unlocked: true },
     { id: 'e4', word: 'Lápiz', speakText: 'Necesito un lápiz', category: 'noun', emoji: '✏️', unlocked: true },
@@ -161,11 +148,108 @@ const INITIAL_PERIPHERAL = {
   ],
 };
 
+const PICTOGRAM_SETS = {
+  integral: {
+    id: 'integral',
+    name: 'Set Integral (Casa + PIE + Regulación)',
+    summary: 'Equilibrio entre rutinas diarias, escuela, regulación sensorial y juego.',
+    badge: 'Base recomendada',
+    gridCols: 3,
+    peripheral: JSON.parse(JSON.stringify(INITIAL_PERIPHERAL)),
+  },
+  inicial: {
+    id: 'inicial',
+    name: 'Set Inicial y Regulación',
+    summary: 'Foco en autonomía inmediata, pausas, elección y necesidades básicas sin sobrecarga.',
+    badge: 'Acceso inicial',
+    gridCols: 2,
+    peripheral: {
+      casa: [
+        { id: 'ini-c1', word: 'Tomar once', speakText: 'Quiero tomar once', category: 'noun', emoji: '🍞', unlocked: true },
+        { id: 'ini-c2', word: 'Baño', speakText: 'Ir al baño', category: 'noun', emoji: '🚻', unlocked: true },
+        { id: 'ini-c3', word: 'Dormir', speakText: 'Quiero dormir', category: 'verb', emoji: '🛏️', unlocked: true },
+        { id: 'ini-c4', word: 'Patio', speakText: 'Ir al patio', category: 'noun', emoji: '🌿', unlocked: false },
+      ],
+      escuela: [
+        { id: 'ini-e1', word: 'Recreo', speakText: 'Hora de recreo', category: 'noun', emoji: '🔔', unlocked: true },
+        { id: 'ini-e2', word: 'Audífonos', speakText: 'Necesito mis audífonos', category: 'noun', emoji: '🎧', unlocked: true },
+        { id: 'ini-e3', word: 'Tía / Profe', speakText: 'Tía, necesito ayuda', category: 'pronoun', emoji: '👩‍🏫', unlocked: true },
+        { id: 'ini-e4', word: 'Sala PIE', speakText: 'Ir a la sala PIE', category: 'noun', emoji: '🧩', unlocked: false },
+      ],
+      regulacion: [
+        { id: 'ini-r1', word: 'Pausa', speakText: 'Necesito una pausa', category: 'social', emoji: '⏸️', unlocked: true },
+        { id: 'ini-r2', word: 'Mucho ruido', speakText: 'Hay mucho ruido aquí', category: 'descriptor', emoji: '🔊', unlocked: true },
+        { id: 'ini-r3', word: 'Espacio solo', speakText: 'Necesito un espacio tranquilo', category: 'social', emoji: '🫧', unlocked: true },
+        { id: 'ini-r4', word: 'Respirar', speakText: 'Vamos a respirar', category: 'verb', emoji: '🌬️', unlocked: true },
+      ],
+      juego: [
+        { id: 'ini-j1', word: 'Música', speakText: 'Escuchar música', category: 'noun', emoji: '🎵', unlocked: true },
+        { id: 'ini-j2', word: 'Bloques', speakText: 'Jugar con bloques', category: 'noun', emoji: '🧱', unlocked: true },
+        { id: 'ini-j3', word: 'Burbuja', speakText: 'Jugar con burbujas', category: 'noun', emoji: '🫧', unlocked: true },
+        { id: 'ini-j4', word: 'Cuento', speakText: 'Leer un cuento', category: 'noun', emoji: '📖', unlocked: false },
+      ],
+      personas: [
+        { id: 'ini-p1', word: 'Mamá', speakText: 'Mamá', category: 'pronoun', emoji: '👩', unlocked: true },
+        { id: 'ini-p2', word: 'Papá', speakText: 'Papá', category: 'pronoun', emoji: '👨', unlocked: true },
+        { id: 'ini-p3', word: 'Plaza', speakText: 'Ir a la plaza', category: 'noun', emoji: '🌳', unlocked: true },
+        { id: 'ini-p4', word: 'Fonoaudióloga', speakText: 'Fonoaudióloga', category: 'pronoun', emoji: '🗣️', unlocked: false },
+      ],
+      comida: [
+        { id: 'ini-m1', word: 'Agüita', speakText: 'Quiero agüita', category: 'noun', emoji: '💧', unlocked: true },
+        { id: 'ini-m2', word: 'Colación', speakText: 'Hora de colación', category: 'noun', emoji: '🍎', unlocked: true },
+        { id: 'ini-m3', word: 'Fruta', speakText: 'Quiero fruta', category: 'noun', emoji: '🍌', unlocked: true },
+        { id: 'ini-m4', word: 'Pan', speakText: 'Quiero pan', category: 'noun', emoji: '🥖', unlocked: false },
+      ],
+    },
+  },
+  escolar: {
+    id: 'escolar',
+    name: 'Set Escolar / Sala PIE',
+    summary: 'Énfasis en anticipación de aula, materiales, cierre de actividades y apoyo sensorial.',
+    badge: 'Contexto PIE',
+    gridCols: 3,
+    peripheral: {
+      ...JSON.parse(JSON.stringify(INITIAL_PERIPHERAL)),
+      escuela: [
+        { id: 'esc-1', word: 'Recreo', speakText: 'Hora de recreo', category: 'noun', emoji: '🔔', unlocked: true },
+        { id: 'esc-2', word: 'Sala PIE', speakText: 'Ir a la sala PIE', category: 'noun', emoji: '🧩', unlocked: true },
+        { id: 'esc-3', word: 'Audífonos', speakText: 'Necesito mis audífonos', category: 'noun', emoji: '🎧', unlocked: true },
+        { id: 'esc-4', word: 'Lápiz', speakText: 'Necesito un lápiz', category: 'noun', emoji: '✏️', unlocked: true },
+        { id: 'esc-5', word: 'Terminé', speakText: 'Ya terminé mi actividad', category: 'social', emoji: '🏁', unlocked: true },
+        { id: 'esc-6', word: 'Tía / Profe', speakText: 'Tía, necesito ayuda', category: 'pronoun', emoji: '👩‍🏫', unlocked: true },
+        { id: 'esc-7', word: 'Cuaderno', speakText: 'Traer mi cuaderno', category: 'noun', emoji: '📓', unlocked: true },
+        { id: 'esc-8', word: 'Turno', speakText: 'Quiero mi turno', category: 'social', emoji: '🙋‍♂️', unlocked: true },
+      ],
+    },
+  },
+  hogar: {
+    id: 'hogar',
+    name: 'Set Hogar y Rutinas Diarias',
+    summary: 'Centrado en once, colación, descanso, higiene y espacios familiares.',
+    badge: 'Vida cotidiana',
+    gridCols: 3,
+    peripheral: {
+      ...JSON.parse(JSON.stringify(INITIAL_PERIPHERAL)),
+      casa: [
+        { id: 'hog-1', word: 'Tomar once', speakText: 'Quiero tomar once', category: 'noun', emoji: '🍞', unlocked: true },
+        { id: 'hog-2', word: 'Baño', speakText: 'Ir al baño', category: 'noun', emoji: '🚻', unlocked: true },
+        { id: 'hog-3', word: 'Dormir', speakText: 'Quiero dormir', category: 'verb', emoji: '🛏️', unlocked: true },
+        { id: 'hog-4', word: 'Ducha', speakText: 'Hora de ducha', category: 'noun', emoji: '🚿', unlocked: true },
+        { id: 'hog-5', word: 'Ropa cómoda', speakText: 'Quiero ropa cómoda', category: 'noun', emoji: '👕', unlocked: true },
+        { id: 'hog-6', word: 'Patio', speakText: 'Ir al patio', category: 'noun', emoji: '🌿', unlocked: true },
+        { id: 'hog-7', word: 'Lavarme dientes', speakText: 'Voy a lavarme los dientes', category: 'verb', emoji: '🪥', unlocked: true },
+        { id: 'hog-8', word: 'Ver tele', speakText: 'Quiero ver televisión', category: 'noun', emoji: '📺', unlocked: true },
+      ],
+    },
+  },
+};
+
 function createDemoProfiles() {
   const now = new Date().toISOString();
   return [
     {
       id: 'est-01',
+      setId: 'integral',
       code: 'EST-01',
       alias: 'Mateo · 1° Básico',
       contextTag: 'PIE Escolar · Demo',
@@ -183,10 +267,11 @@ function createDemoProfiles() {
         voiceRecordings: false,
         cloudSync: true,
       },
-      peripheral: JSON.parse(JSON.stringify(INITIAL_PERIPHERAL)),
+      peripheral: JSON.parse(JSON.stringify(PICTOGRAM_SETS.integral.peripheral)),
     },
     {
       id: 'est-02',
+      setId: 'inicial',
       code: 'EST-02',
       alias: 'Sofía · Pre-kínder',
       contextTag: 'Centro Terapéutico · Demo',
@@ -204,21 +289,16 @@ function createDemoProfiles() {
         voiceRecordings: true,
         cloudSync: false,
       },
-      peripheral: {
-        ...JSON.parse(JSON.stringify(INITIAL_PERIPHERAL)),
-        casa: INITIAL_PERIPHERAL.casa.map((item, idx) => ({
-          ...item,
-          unlocked: idx < 4,
-        })),
-      },
+      peripheral: JSON.parse(JSON.stringify(PICTOGRAM_SETS.inicial.peripheral)),
     },
     {
       id: 'est-03',
+      setId: 'escolar',
       code: 'EST-03',
       alias: 'Lucas · 3° Básico',
       contextTag: 'Sala Compartida · Demo',
       sharedMode: true,
-      gridCols: 4,
+      gridCols: 3,
       uppercase: false,
       voiceRate: 1.0,
       voicePitch: 1.0,
@@ -231,15 +311,15 @@ function createDemoProfiles() {
         voiceRecordings: false,
         cloudSync: false,
       },
-      peripheral: JSON.parse(JSON.stringify(INITIAL_PERIPHERAL)),
+      peripheral: JSON.parse(JSON.stringify(PICTOGRAM_SETS.escolar.peripheral)),
     },
   ];
 }
 
 function detectSensitiveData(text) {
   if (!text) return null;
-  const rutRegex = /\d{1,2}\.?\d{3}\.?\d{3}[-–][0-9kK]/;
-  const diagRegex = /(CIE[-\s]?10|DSM[-\s]?5|F\d{2}(\.\d)?|TEA|TDAH)/i;
+  const rutRegex = / \d{1,2}\.?\d{3}\.?\d{3}[-–][0-9kK] /;
+  const diagRegex = / (CIE[-\s]?10|DSM[-\s]?5|F\d{2}(\.\d)?|TEA|TDAH) /i;
   if (rutRegex.test(text)) {
     return 'Se detectó formato de RUT. Por privacidad (Ley 21.719) usa un alias o código (ej. EST-04).';
   }
@@ -277,11 +357,11 @@ export default function App() {
 
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [remainingMs, setRemainingMs] = useState(SESSION_MS);
-  const [modalType, setModalType] = useState(null); // 'pin' | 'admin' | 'addIcon' | 'newProfile' | 'demoBanner'
+  const [modalType, setModalType] = useState(null);
   const [pinInput, setPinInput] = useState('');
   const [newPinInput, setNewPinInput] = useState('');
   const [pinError, setPinError] = useState('');
-  const [adminTab, setAdminTab] = useState('profiles'); // 'profiles' | 'consent' | 'arco' | 'pin'
+  const [adminTab, setAdminTab] = useState('profiles');
 
   const [activeFolder, setActiveFolder] = useState('casa');
   const [sentence, setSentence] = useState([]);
@@ -291,22 +371,21 @@ export default function App() {
   const [selectedVoiceURI, setSelectedVoiceURI] = useState('');
   const [toast, setToast] = useState(null);
 
-  // Grabación de voz con micrófono
   const [recordingTargetId, setRecordingTargetId] = useState(null);
   const mediaRecorderRef = useRef(null);
   const audioChunksRef = useRef([]);
 
-  // Formulario nuevo pictograma
   const [newWord, setNewWord] = useState('');
   const [newSpeakText, setNewSpeakText] = useState('');
   const [newCategory, setNewCategory] = useState('noun');
   const [newEmoji, setNewEmoji] = useState('⭐');
   const [newImageData, setNewImageData] = useState('');
 
-  // Formulario nuevo perfil
   const [newAlias, setNewAlias] = useState('');
   const [newContextTag, setNewContextTag] = useState('PIE Escolar · Demo');
   const [newGridCols, setNewGridCols] = useState(3);
+  const [newSetId, setNewSetId] = useState('integral');
+  const [demoResetSetId, setDemoResetSetId] = useState('integral');
   const [profileWarning, setProfileWarning] = useState('');
 
   const fileInputRef = useRef(null);
@@ -323,7 +402,6 @@ export default function App() {
     }, 3200);
   };
 
-  // Persistir perfiles en localStorage
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(profiles));
@@ -332,7 +410,6 @@ export default function App() {
     }
   }, [profiles]);
 
-  // Cargar voces disponibles (priorizando es-CL si existe)
   useEffect(() => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     const loadVoices = () => {
@@ -348,7 +425,6 @@ export default function App() {
     window.speechSynthesis.onvoiceschanged = loadVoices;
   }, [selectedVoiceURI]);
 
-  // Temporizador de auto-bloqueo por inactividad (2 min)
   useEffect(() => {
     if (!isUnlocked) {
       setRemainingMs(SESSION_MS);
@@ -433,7 +509,6 @@ export default function App() {
     speakText(fullPhrase);
   };
 
-  // Buscador de rutas para modelado ("¿Dónde está?")
   const searchMatches = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return [];
@@ -469,7 +544,6 @@ export default function App() {
     }, 2600);
   };
 
-  // Acceso con PIN institucional obligatorio
   const openProtectedPanel = (targetTab = 'profiles') => {
     setAdminTab(targetTab);
     if (isUnlocked) {
@@ -517,7 +591,6 @@ export default function App() {
     showToast('Pantalla bloqueada en modo comunicación.', 'info');
   };
 
-  // Grabación de audio con micrófono
   const handleToggleRecord = async (itemId, isPeripheral = true) => {
     if (!activeProfile.consent?.voiceRecordings) {
       showToast('Permiso de grabación de voz desactivado en Consentimiento (Ley 21.719).', 'warn');
@@ -571,7 +644,6 @@ export default function App() {
     }
   };
 
-  // Subir fotografía si el consentimiento granular lo permite
   const handlePhotoUpload = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -642,7 +714,6 @@ export default function App() {
     }));
   };
 
-  // Consentimiento granular con purga técnica inmediata si se revoca
   const handleToggleConsent = (field) => {
     updateActiveProfile((prev) => {
       const nextVal = !prev.consent[field];
@@ -680,7 +751,18 @@ export default function App() {
     });
   };
 
-  // Crear nuevo perfil seudonimizado
+  const handleApplySetToActive = (setKey) => {
+    const chosen = PICTOGRAM_SETS[setKey] || PICTOGRAM_SETS.integral;
+    updateActiveProfile((prev) => ({
+      ...prev,
+      setId: chosen.id,
+      gridCols: chosen.gridCols,
+      peripheral: JSON.parse(JSON.stringify(chosen.peripheral)),
+    }));
+    setSentence([]);
+    showToast(`Set "${chosen.name}" aplicado al perfil ${activeProfile.code}.`, 'success');
+  };
+
   const handleCreateProfile = (e) => {
     e.preventDefault();
     const check = detectSensitiveData(`${newAlias} ${newContextTag}`);
@@ -690,13 +772,15 @@ export default function App() {
     }
     const nextNum = profiles.length + 1;
     const code = `EST-0${nextNum}`;
+    const chosenSet = PICTOGRAM_SETS[newSetId] || PICTOGRAM_SETS.integral;
     const created = {
       id: `est-${Date.now()}`,
+      setId: chosenSet.id,
       code,
       alias: newAlias.trim() || `Estudiante ${code}`,
       contextTag: newContextTag.trim() || 'Demo Institucional',
       sharedMode: false,
-      gridCols: Number(newGridCols) || 3,
+      gridCols: Number(newGridCols) || chosenSet.gridCols || 3,
       uppercase: false,
       voiceRate: 0.95,
       voicePitch: 1.05,
@@ -709,21 +793,20 @@ export default function App() {
         voiceRecordings: false,
         cloudSync: false,
       },
-      peripheral: JSON.parse(JSON.stringify(INITIAL_PERIPHERAL)),
+      peripheral: JSON.parse(JSON.stringify(chosenSet.peripheral)),
     };
     setProfiles((prev) => [...prev, created]);
     setActiveProfileId(created.id);
     setNewAlias('');
     setProfileWarning('');
     setModalType('admin');
-    showToast(`Perfil seudonimizado ${code} creado.`, 'success');
+    showToast(`Perfil seudonimizado ${code} creado con "${chosenSet.name}".`, 'success');
   };
 
-  // Portabilidad ARCO+ (.json)
   const handleExportProfile = () => {
     const payload = {
       exportedAt: new Date().toISOString(),
-      framework: 'Ley 21.719 / Enfoque acerCAAr (Demo)',
+      framework: 'Ley 21.719 / Comunicador CAA (Demo)',
       profile: activeProfile,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -736,7 +819,6 @@ export default function App() {
     showToast(`Paquete de portabilidad exportado (${activeProfile.code}).`, 'success');
   };
 
-  // Importar perfil (.json)
   const handleImportProfile = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -765,7 +847,6 @@ export default function App() {
     e.target.value = '';
   };
 
-  // Supresión definitiva en cascada (Derecho de Cancelación Ley 21.719)
   const handleDeleteProfile = () => {
     if (profiles.length <= 1) {
       showToast('Debe mantenerse al menos un perfil activo en el demo.', 'warn');
@@ -779,12 +860,19 @@ export default function App() {
     showToast('Perfil eliminado en cascada del dispositivo.', 'success');
   };
 
-  const handleResetDemo = () => {
+  const handleResetDemo = (baseSetKey = 'integral') => {
     const fresh = createDemoProfiles();
+    const chosen = PICTOGRAM_SETS[baseSetKey] || PICTOGRAM_SETS.integral;
+    fresh[0] = {
+      ...fresh[0],
+      setId: chosen.id,
+      gridCols: chosen.gridCols,
+      peripheral: JSON.parse(JSON.stringify(chosen.peripheral)),
+    };
     setProfiles(fresh);
     setActiveProfileId(fresh[0].id);
     setSentence([]);
-    showToast('Datos de demostración restablecidos a su estado inicial.', 'info');
+    showToast(`Demo restablecido con "${chosen.name}".`, 'info');
   };
 
   const folderItems = activeProfile.peripheral?.[activeFolder] || [];
@@ -804,13 +892,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-100 text-slate-900 select-none">
-      {/* Cinta superior de entorno demo + estado de perfil */}
       <header className="bg-white border-b border-slate-200 px-3 py-2 sticky top-0 z-30 shadow-sm">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 bg-teal-700 text-white text-xs font-semibold px-2.5 py-1 rounded-full">
               <Sparkles className="w-3.5 h-3.5" />
-              DEMO CAA · acerCAAr
+              DEMO CAA
             </span>
             <button
               type="button"
@@ -825,7 +912,6 @@ export default function App() {
             </button>
           </div>
 
-          {/* Buscador rápido para modelado */}
           <div className="relative flex-1 max-w-xs min-w-[170px]">
             <Search className="w-4 h-4 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
             <input
@@ -854,7 +940,7 @@ export default function App() {
                     className="w-full flex items-center justify-between px-2.5 py-1.5 text-left text-xs rounded-lg hover:bg-teal-50"
                   >
                     <span className="font-semibold text-slate-800">
-                      {m.displayEmoji || m.emoji} {m.word}
+                      {m.emoji} {m.word}
                     </span>
                     <span className="text-[11px] bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full">
                       {m.location}
@@ -865,7 +951,6 @@ export default function App() {
             )}
           </div>
 
-          {/* Controles de bloqueo y administración */}
           <div className="flex items-center gap-1.5">
             {isUnlocked ? (
               <>
@@ -904,7 +989,6 @@ export default function App() {
         </div>
       </header>
 
-      {/* Toast de retroalimentación */}
       {toast && (
         <div
           className={`fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-2xl shadow-lg text-xs font-semibold border flex items-center gap-2 ${
@@ -924,7 +1008,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Tira de frase superior */}
       <section className="max-w-7xl w-full mx-auto px-3 pt-3">
         <div className="bg-white border border-slate-200 rounded-2xl p-2.5 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
           <div className="flex-1 min-h-[68px] bg-slate-50 border border-dashed border-slate-300 rounded-xl px-3 py-2 flex items-center gap-2 overflow-x-auto">
@@ -947,7 +1030,7 @@ export default function App() {
                         className="w-7 h-7 rounded-lg object-cover"
                       />
                     ) : (
-                      <span className="text-xl leading-none">{token.displayEmoji || token.emoji}</span>
+                      <span className="text-xl leading-none">{token.emoji}</span>
                     )}
                     <span>{token.displayWord || token.word}</span>
                   </div>
@@ -987,7 +1070,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* Barra de autonomía instantánea (1 toque) */}
         <div className="mt-2 grid grid-cols-2 lg:grid-cols-4 gap-2">
           {AUTONOMY_PHRASES.map((ap) => (
             <button
@@ -1005,9 +1087,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* Cuerpo principal: Vocabulario Núcleo Fijo (izquierda) + Rutinas Periféricas (derecha) */}
       <main className="max-w-7xl w-full mx-auto px-3 py-3 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3">
-        {/* Columna izquierda: 20 palabras núcleo fijas */}
         <section className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-3 shadow-sm flex flex-col">
           <div className="flex items-center justify-between mb-2">
             <div>
@@ -1046,7 +1126,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* Columna derecha: Carpetas de rutina real */}
         <section className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-3 shadow-sm flex flex-col">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
             <div className="flex flex-wrap gap-1.5">
@@ -1122,9 +1201,7 @@ export default function App() {
                         className="w-14 h-14 rounded-xl object-cover mb-1.5 border border-white shadow-sm"
                       />
                     ) : (
-                      <span className="text-3xl leading-none mb-1.5">
-                        {item.displayEmoji || item.emoji}
-                      </span>
+                      <span className="text-3xl leading-none mb-1.5">{item.emoji}</span>
                     )}
                     <span className="text-sm font-extrabold text-center leading-tight">
                       {activeProfile.uppercase ? item.word.toUpperCase() : item.word}
@@ -1171,11 +1248,10 @@ export default function App() {
         </section>
       </main>
 
-      {/* Pie informativo de demo y privacidad */}
       <footer className="bg-white border-t border-slate-200 px-3 py-2 text-[11px] text-slate-500">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <span>
-            Entorno de demostración · Datos almacenados localmente en este navegador · Enfoque acerCAAr &amp; Ley 21.719.
+            Entorno de demostración · Datos almacenados localmente en este navegador · Comunicador CAA &amp; Ley 21.719.
           </span>
           <button
             type="button"
@@ -1187,7 +1263,6 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Modal PIN institucional */}
       {modalType === 'pin' && (
         <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
@@ -1243,7 +1318,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Modal Panel Equipo / Privacidad Ley 21.719 */}
       {modalType === 'admin' && isUnlocked && (
         <div className="fixed inset-0 bg-slate-950/60 z-50 flex items-center justify-center p-3 sm:p-5">
           <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
@@ -1268,10 +1342,9 @@ export default function App() {
               </button>
             </div>
 
-            {/* Pestañas internas */}
             <div className="flex flex-wrap gap-1 px-4 pt-2.5 bg-slate-50 border-b border-slate-200">
               {[
-                { id: 'profiles', label: 'Perfiles y Acceso' },
+                { id: 'profiles', label: 'Perfiles y Sets' },
                 { id: 'consent', label: 'Consentimiento Granular' },
                 { id: 'arco', label: 'Derechos ARCO+ y Demo' },
                 { id: 'pin', label: 'Seguridad / PIN' },
@@ -1341,7 +1414,54 @@ export default function App() {
                     })}
                   </div>
 
-                  {/* Ajustes visuales, voz y modo sala compartida del perfil activo */}
+                  {/* Sets de pictogramas prearmados */}
+                  <div className="bg-teal-50/50 p-3.5 rounded-2xl border border-teal-200 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h5 className="font-bold text-xs uppercase tracking-wide text-teal-900">
+                          Sets de pictogramas prearmados (plantillas editables)
+                        </h5>
+                        <p className="text-[11px] text-slate-600">
+                          Aplica un conjunto inicial según momento o contexto y luego ajústalo libremente.
+                        </p>
+                      </div>
+                      <span className="text-[11px] font-bold bg-teal-100 text-teal-900 px-2.5 py-0.5 rounded-full">
+                        Set actual: {(PICTOGRAM_SETS[activeProfile.setId] || PICTOGRAM_SETS.integral).name}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {Object.values(PICTOGRAM_SETS).map((s) => {
+                        const isCurrent = (activeProfile.setId || 'integral') === s.id;
+                        return (
+                          <div
+                            key={s.id}
+                            className={`p-2.5 rounded-xl border bg-white flex flex-col justify-between gap-2 ${
+                              isCurrent ? 'border-teal-600 ring-1 ring-teal-600' : 'border-slate-200'
+                            }`}
+                          >
+                            <div>
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-xs font-extrabold text-slate-900">{s.name}</span>
+                                <span className="text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">
+                                  {s.badge}
+                                </span>
+                              </div>
+                              <p className="text-[11px] text-slate-500 mt-1">{s.summary}</p>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => handleApplySetToActive(s.id)}
+                              className="w-full py-1.5 rounded-lg text-xs font-bold bg-teal-700 hover:bg-teal-800 text-white transition"
+                            >
+                              {isCurrent ? 'Reaplicar este set' : 'Cargar set en perfil activo'}
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
                     <div className="space-y-3">
                       <h5 className="font-bold text-xs uppercase tracking-wide text-slate-600">
@@ -1615,22 +1735,35 @@ export default function App() {
                   </div>
 
                   <div className="border border-slate-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
+                    <div className="space-y-1">
                       <div className="font-bold text-slate-900 text-xs">
                         Restablecer entorno de demostración
                       </div>
                       <p className="text-xs text-slate-600">
-                        Vuelve a cargar los 3 perfiles ficticios iniciales para una nueva presentación.
+                        Vuelve a cargar los perfiles de ejemplo partiendo con el set elegido.
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={handleResetDemo}
-                      className="shrink-0 inline-flex items-center gap-1.5 bg-slate-200 hover:bg-slate-300 text-slate-900 text-xs font-bold px-3.5 py-2 rounded-xl"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      Restablecer demo
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      <select
+                        value={demoResetSetId}
+                        onChange={(e) => setDemoResetSetId(e.target.value)}
+                        className="text-xs border border-slate-300 rounded-xl px-2.5 py-2 bg-white font-semibold"
+                      >
+                        {Object.values(PICTOGRAM_SETS).map((s) => (
+                          <option key={s.id} value={s.id}>
+                            {s.name}
+                          </option>
+                        ))}
+                      </select>
+                      <button
+                        type="button"
+                        onClick={() => handleResetDemo(demoResetSetId)}
+                        className="inline-flex items-center gap-1.5 bg-slate-200 hover:bg-slate-300 text-slate-900 text-xs font-bold px-3.5 py-2 rounded-xl"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        Restablecer demo
+                      </button>
+                    </div>
                   </div>
                 </div>
               )}
@@ -1679,7 +1812,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Modal agregar pictograma */}
       {modalType === 'addIcon' && isUnlocked && (
         <div className="fixed inset-0 bg-slate-950/60 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-200">
@@ -1792,7 +1924,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Modal nuevo perfil seudonimizado */}
       {modalType === 'newProfile' && isUnlocked && (
         <div className="fixed inset-0 bg-slate-950/60 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-200">
@@ -1838,6 +1969,27 @@ export default function App() {
               </div>
 
               <div>
+                <label className="block font-bold text-slate-700 mb-1">Set de pictogramas inicial</label>
+                <select
+                  value={newSetId}
+                  onChange={(e) => {
+                    const nextId = e.target.value;
+                    setNewSetId(nextId);
+                    if (PICTOGRAM_SETS[nextId]) {
+                      setNewGridCols(PICTOGRAM_SETS[nextId].gridCols);
+                    }
+                  }}
+                  className="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white"
+                >
+                  {Object.values(PICTOGRAM_SETS).map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
                 <label className="block font-bold text-slate-700 mb-1">Columnas iniciales</label>
                 <select
                   value={newGridCols}
@@ -1874,7 +2026,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Modal guía rápida del demo */}
       {modalType === 'demoBanner' && (
         <div className="fixed inset-0 bg-slate-950/60 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl border border-slate-200 space-y-3 text-xs">
@@ -1896,10 +2047,10 @@ export default function App() {
 
             <ol className="list-decimal pl-4 space-y-1.5 text-slate-700">
               <li>
-                <strong>Frase y autonomía:</strong> Muestra la tira superior con voz en español y los 4 botones directos de regulación (*Necesito una pausa*, *No quiero eso*, *Ayúdame por favor*, *Quiero elegir*).
+                <strong>Frase y autonomía:</strong> Muestra la tira superior con voz en español y los 4 botones directos de regulación (<em>Necesito una pausa</em>, <em>No quiero eso</em>, <em>Ayúdame por favor</em>, <em>Quiero elegir</em>).
               </li>
               <li>
-                <strong>Núcleo fijo + rutinas:</strong> Explica que el núcleo mantiene coordenadas motoras estables mientras las carpetas se adaptan a casa, escuela (PIE) o consulta.
+                <strong>Sets y rutinas:</strong> Cambia entre sets prearmados (<em>Set Integral</em>, <em>Set Inicial y Regulación</em>, <em>Set Escolar / Sala PIE</em>, <em>Set Hogar y Rutinas Diarias</em>) y personaliza tarjetas.
               </li>
               <li>
                 <strong>Modelado sin exigencia:</strong> Usa el buscador superior para ubicar y resaltar una palabra en segundos.
