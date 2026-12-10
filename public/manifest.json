@@ -1,6 +1,6 @@
 {
-  "name": "Comunicador CAA · Demo",
-  "short_name": "CAA Demo",
+  "name": "CAA · Demo Institucional",
+  "short_name": "CAA",
   "description": "Demo interactivo de comunicacion aumentativa y alternativa para tablets en colegios y centros terapeuticos.",
   "start_url": "./",
   "display": "standalone",
