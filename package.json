@@ -1,8 +1,8 @@
 {
-  "name": "comunicador-caa-acercaar-demo",
+  "name": "comunicador-caa-demo",
   "private": true,
-  "version": "1.0.0",
-  "description": "Demo interactivo de Comunicador CAA para tablets, colegios (PIE) y centros terapeuticos basado en el enfoque acerCAAr y privacidad Ley 21.719.",
+  "version": "1.1.0",
+  "description": "Demo interactivo de Comunicador CAA para tablets, colegios (PIE) y centros terapeuticos con privacidad Ley 21.719.",
   "type": "module",
   "scripts": {
     "dev": "vite",
