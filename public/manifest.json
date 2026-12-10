@@ -1,0 +1,25 @@
+{
+  "name": "Comunicador CAA · Demo acerCAAr",
+  "short_name": "CAA Demo",
+  "description": "Demo interactivo de comunicacion aumentativa y alternativa para tablets en colegios y centros terapeuticos.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "orientation": "any",
+  "lang": "es-CL",
+  "icons": [
+    {
+      "src": "./icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

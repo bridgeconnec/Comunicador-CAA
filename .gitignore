@@ -1,0 +1,20 @@
+# Dependencias y compilacion
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Archivos sensibles o respaldos reales de estudiantes (Ley 21.719)
+*.json.bak
+*consentimiento*
+*ficha*
+*datos-reales*
+.env
+.env.*
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
